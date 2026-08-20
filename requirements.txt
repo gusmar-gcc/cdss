@@ -1,0 +1,17 @@
+# Core Multi-Agent Framework & FastAPI
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+jinja2>=3.1.3
+
+# Google Cloud Platform & Vertex AI / Agent Development Kit
+google-cloud-spanner>=3.40.0
+google-cloud-logging>=3.10.0
+google-cloud-aiplatform>=1.60.0
+
+# Testing & Linting
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0

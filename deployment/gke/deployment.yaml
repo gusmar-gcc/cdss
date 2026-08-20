@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cdss-multiagent-app
+  namespace: cdss-clinical
+  labels:
+    app: cdss-multiagent
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cdss-multiagent
+  template:
+    metadata:
+      labels:
+        app: cdss-multiagent
+    spec:
+      serviceAccountName: cdss-workload-sa
+      containers:
+        # Main Google ADK CDSS Application Container
+        - name: cdss-core-engine
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/cdss-app:v1.0.0
+          ports:
+            - containerPort: 8080
+              name: http-web
+          env:
+            - name: GCP_PROJECT_ID
+              value: "cdss-clinical-ai-prod"
+            - name: GCP_REGION
+              value: "us-central1"
+            - name: SPANNER_INSTANCE_ID
+              value: "clinical-spanner-instance"
+            - name: SPANNER_DATABASE_ID
+              value: "clinical-records-db"
+            - name: MODEL
+              value: "gemini-2.5-flash"
+            - name: EHR_MCP_URL
+              value: "http://127.0.0.1:8001"
+            - name: LIS_MCP_URL
+              value: "http://127.0.0.1:8002"
+            - name: PACS_MCP_URL
+              value: "http://127.0.0.1:8003"
+            - name: PHARMACY_MCP_URL
+              value: "http://127.0.0.1:8004"
+            - name: FINANCE_MCP_URL
+              value: "http://127.0.0.1:8005"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "4Gi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+        # Sidecar MCP 1: EHR Server
+        - name: mcp-ehr-sidecar
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/ehr-mcp:v1.0.0
+          ports:
+            - containerPort: 8001
+              name: mcp-ehr
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+        # Sidecar MCP 2: LIS Server
+        - name: mcp-lis-sidecar
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/lis-mcp:v1.0.0
+          ports:
+            - containerPort: 8002
+              name: mcp-lis
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+        # Sidecar MCP 3: PACS Server
+        - name: mcp-pacs-sidecar
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/pacs-mcp:v1.0.0
+          ports:
+            - containerPort: 8003
+              name: mcp-pacs
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+        # Sidecar MCP 4: Pharmacy Server
+        - name: mcp-pharmacy-sidecar
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/pharmacy-mcp:v1.0.0
+          ports:
+            - containerPort: 8004
+              name: mcp-pharm
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+        # Sidecar MCP 5: Finance Server
+        - name: mcp-finance-sidecar
+          image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/finance-mcp:v1.0.0
+          ports:
+            - containerPort: 8005
+              name: mcp-finance
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

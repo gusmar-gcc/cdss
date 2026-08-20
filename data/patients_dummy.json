@@ -1,0 +1,238 @@
+{
+  "patients": [
+    {
+      "patient_id": "PAT-101",
+      "demographics": {
+        "name": "Juan Pérez",
+        "birth_date": "1958-03-15",
+        "age": 68,
+        "gender": "M",
+        "blood_type": "O+"
+      },
+      "conditions": [
+        {"condition_id": "COND-101", "code": "E11.9", "description": "Diabetes Mellitus Tipo 2 no insulinodependiente", "category": "Endocrinología", "diagnosed_at": "2020-01-15", "status": "ACTIVE"},
+        {"condition_id": "COND-102", "code": "I48.0", "description": "Fibrilación Auricular Paroxística", "category": "Cardiología", "diagnosed_at": "2023-05-10", "status": "ACTIVE"},
+        {"condition_id": "COND-103", "code": "N18.3", "description": "Enfermedad Renal Crónica Estadio 3b", "category": "Nefrología", "diagnosed_at": "2022-09-20", "status": "ACTIVE"}
+      ],
+      "active_medications": [
+        {"medication_id": "MED-001", "rxnorm_code": "6809", "name": "Metformina 850mg", "dosage_form": "Tableta", "dose": "850mg", "frequency": "Cada 12 horas", "prescribed_at": "2020-01-15"},
+        {"medication_id": "MED-002", "rxnorm_code": "3827", "name": "Enalapril 10mg", "dosage_form": "Tableta", "dose": "10mg", "frequency": "Cada 24 horas", "prescribed_at": "2021-06-01"}
+      ],
+      "allergies": ["Penicilina"],
+      "observations": [
+        {"observation_id": "OBS-101", "code": "33914-3", "name": "eGFR (Filtración Glomerular)", "value": 42.0, "unit": "mL/min/1.73m2", "observed_at": "2026-08-15T08:30:00Z", "flag": "ABNORMAL_LOW"},
+        {"observation_id": "OBS-102", "code": "2160-0", "name": "Creatinina Sérica", "value": 1.45, "unit": "mg/dL", "observed_at": "2026-08-15T08:30:00Z", "flag": "ABNORMAL_HIGH"},
+        {"observation_id": "OBS-103", "code": "6301-6", "name": "INR", "value": 1.1, "unit": "ratio", "observed_at": "2026-08-15T08:30:00Z", "flag": "NORMAL"},
+        {"observation_id": "OBS-104", "code": "4548-4", "name": "Hemoglobina Glicosilada (HbA1c)", "value": 8.4, "unit": "%", "observed_at": "2026-08-15T08:30:00Z", "flag": "ABNORMAL_HIGH"},
+        {"observation_id": "OBS-105", "code": "2823-3", "name": "Potasio Sérico", "value": 4.6, "unit": "mEq/L", "observed_at": "2026-08-15T08:30:00Z", "flag": "NORMAL"}
+      ],
+      "pacs_reports": [
+        {
+          "report_id": "RAD-101",
+          "modality": "CR",
+          "study_name": "Radiografía de Tórax PA y Lateral",
+          "date": "2026-07-10",
+          "findings": "Cardiomegalia grado I a expensas de ventrículo izquierdo. No se aprecian signos de consolidación parenquimatosa ni derrame pleural.",
+          "impression": "Cardiomegalia leve sin congestión pulmonar activa."
+        }
+      ],
+      "proposed_consultation": {
+        "goal": "Revisar historial clínico integral para evaluar inicio de anticoagulación oral por Fibrilación Auricular.",
+        "proposed_treatment": "Apixaban (Eliquis) 5mg cada 12 horas",
+        "procedure_code": "CPT-99214"
+      },
+      "insurance_info": {
+        "policy_id": "POL-992384",
+        "provider": "Seguro Salud Global Plan Platino",
+        "coverage_pct": 90,
+        "deductible_est": 35.0,
+        "prior_auth_required": false
+      }
+    },
+    {
+      "patient_id": "PAT-102",
+      "demographics": {
+        "name": "Elena Gómez",
+        "birth_date": "1972-11-24",
+        "age": 54,
+        "gender": "F",
+        "blood_type": "A+"
+      },
+      "conditions": [
+        {"condition_id": "COND-201", "code": "C43.9", "description": "Melanoma Maligno de Piel Estadio IV", "category": "Oncología", "diagnosed_at": "2025-10-05", "status": "ACTIVE"},
+        {"condition_id": "COND-202", "code": "I10", "description": "Hipertensión Esencial", "category": "Cardiología", "diagnosed_at": "2018-04-12", "status": "ACTIVE"}
+      ],
+      "active_medications": [
+        {"medication_id": "MED-003", "rxnorm_code": "52175", "name": "Losartán 50mg", "dosage_form": "Tableta", "dose": "50mg", "frequency": "Cada 24 horas", "prescribed_at": "2018-04-12"}
+      ],
+      "allergies": ["Sulfas"],
+      "observations": [
+        {"observation_id": "OBS-201", "code": "33914-3", "name": "eGFR (Filtración Glomerular)", "value": 88.0, "unit": "mL/min/1.73m2", "observed_at": "2026-08-10T09:00:00Z", "flag": "NORMAL"},
+        {"observation_id": "OBS-202", "code": "2160-0", "name": "Creatinina Sérica", "value": 0.85, "unit": "mg/dL", "observed_at": "2026-08-10T09:00:00Z", "flag": "NORMAL"},
+        {"observation_id": "OBS-203", "code": "1742-6", "name": "Alanina Aminotransferasa (ALT)", "value": 32.0, "unit": "U/L", "observed_at": "2026-08-10T09:00:00Z", "flag": "NORMAL"},
+        {"observation_id": "OBS-204", "code": "6690-2", "name": "Leucocitos Totales", "value": 6.8, "unit": "10*3/uL", "observed_at": "2026-08-10T09:00:00Z", "flag": "NORMAL"}
+      ],
+      "pacs_reports": [
+        {
+          "report_id": "RAD-201",
+          "modality": "PET-CT",
+          "study_name": "PET-CT Corporal Total",
+          "date": "2026-08-01",
+          "findings": "Lesiones nodulares hipermetabólicas en cadenas ganglionares retroperitoneales y mediastínicas compatibles con progresión neoplásica.",
+          "impression": "Melanoma metastásico ganglionar activo."
+        }
+      ],
+      "proposed_consultation": {
+        "goal": "Evaluación de inicio de Inmunoterapia biológica de alto costo y validación de cobertura de seguro.",
+        "proposed_treatment": "Pembrolizumab (Keytruda) 200mg IV cada 3 semanas",
+        "procedure_code": "J9271"
+      },
+      "insurance_info": {
+        "policy_id": "POL-771822",
+        "provider": "Seguro Oncológico Integral",
+        "coverage_pct": 85,
+        "deductible_est": 150.0,
+        "prior_auth_required": true
+      }
+    },
+    {
+      "patient_id": "PAT-103",
+      "demographics": {
+        "name": "Carlos Ruiz",
+        "birth_date": "1954-07-09",
+        "age": 72,
+        "gender": "M",
+        "blood_type": "B+"
+      },
+      "conditions": [
+        {"condition_id": "COND-301", "code": "M17.1", "description": "Gonartrosis Primaria Bilateral Severa", "category": "Traumatología", "diagnosed_at": "2021-02-14", "status": "ACTIVE"},
+        {"condition_id": "COND-302", "code": "K25.4", "description": "Úlcera Gástrica Crónica con antecedentes de hemorragia", "category": "Gastroenterología", "diagnosed_at": "2024-03-22", "status": "ACTIVE"},
+        {"condition_id": "COND-303", "code": "I10", "description": "Hipertensión Arterial", "category": "Cardiología", "diagnosed_at": "2015-08-19", "status": "ACTIVE"}
+      ],
+      "active_medications": [
+        {"medication_id": "MED-004", "rxnorm_code": "67108", "name": "Enoxaparina 40mg SC", "dosage_form": "Inyectable", "dose": "40mg", "frequency": "Cada 24 horas", "prescribed_at": "2026-08-18"},
+        {"medication_id": "MED-005", "rxnorm_code": "17767", "name": "Amlodipino 5mg", "dosage_form": "Tableta", "dose": "5mg", "frequency": "Cada 24 horas", "prescribed_at": "2019-01-10"}
+      ],
+      "allergies": ["Dipirona / Metamizol"],
+      "observations": [
+        {"observation_id": "OBS-301", "code": "33914-3", "name": "eGFR (Filtración Glomerular)", "value": 52.0, "unit": "mL/min/1.73m2", "observed_at": "2026-08-19T07:00:00Z", "flag": "ABNORMAL_LOW"},
+        {"observation_id": "OBS-302", "code": "2160-0", "name": "Creatinina Sérica", "value": 1.35, "unit": "mg/dL", "observed_at": "2026-08-19T07:00:00Z", "flag": "ABNORMAL_HIGH"},
+        {"observation_id": "OBS-303", "code": "718-7", "name": "Hemoglobina", "value": 11.2, "unit": "g/dL", "observed_at": "2026-08-19T07:00:00Z", "flag": "ABNORMAL_LOW"},
+        {"observation_id": "OBS-304", "code": "777-3", "name": "Plaquetas", "value": 195.0, "unit": "10*3/uL", "observed_at": "2026-08-19T07:00:00Z", "flag": "NORMAL"}
+      ],
+      "pacs_reports": [
+        {
+          "report_id": "RAD-301",
+          "modality": "XR",
+          "study_name": "Radiografía de Rodilla Post-Quirúrgica",
+          "date": "2026-08-18",
+          "findings": "Componentes de artroplastia total de rodilla derecha en adecuada alineación biomecánica.",
+          "impression": "Estado post-artroplastia sin complicaciones mecánicas agudas."
+        }
+      ],
+      "proposed_consultation": {
+        "goal": "Prescribir analgésico antiinflamatorio potente para dolor agudo post-artroplastia de rodilla.",
+        "proposed_treatment": "Ketorolaco 10mg vía oral cada 8 horas por 5 días",
+        "procedure_code": "CPT-99213"
+      },
+      "insurance_info": {
+        "policy_id": "POL-554109",
+        "provider": "Seguro Médico Mutual",
+        "coverage_pct": 80,
+        "deductible_est": 20.0,
+        "prior_auth_required": false
+      }
+    },
+    {
+      "patient_id": "PAT-104",
+      "demographics": {
+        "name": "María Rodríguez",
+        "birth_date": "1945-09-30",
+        "age": 81,
+        "gender": "F",
+        "blood_type": "AB+"
+      },
+      "conditions": [
+        {"condition_id": "COND-401", "code": "I50.22", "description": "Insuficiencia Cardíaca Sistólica Crónica con FEVI reducida", "category": "Cardiología", "diagnosed_at": "2021-07-11", "status": "ACTIVE"},
+        {"condition_id": "COND-402", "code": "N18.3", "description": "Enfermedad Renal Crónica Estadio 3b", "category": "Nefrología", "diagnosed_at": "2022-11-04", "status": "ACTIVE"},
+        {"condition_id": "COND-403", "code": "N39.0", "description": "Infección del Tracto Urinario recurrente", "category": "Infectología", "diagnosed_at": "2026-08-19", "status": "ACTIVE"}
+      ],
+      "active_medications": [
+        {"medication_id": "MED-006", "rxnorm_code": "9997", "name": "Espironolactona 25mg", "dosage_form": "Tableta", "dose": "25mg", "frequency": "Cada 24 horas", "prescribed_at": "2021-08-01"},
+        {"medication_id": "MED-007", "rxnorm_code": "35296", "name": "Ramipril 5mg", "dosage_form": "Tableta", "dose": "5mg", "frequency": "Cada 24 horas", "prescribed_at": "2021-08-01"},
+        {"medication_id": "MED-008", "rxnorm_code": "4603", "name": "Furosemida 40mg", "dosage_form": "Tableta", "dose": "40mg", "frequency": "Cada 24 horas", "prescribed_at": "2021-08-01"}
+      ],
+      "allergies": ["Ciprofloxacino"],
+      "observations": [
+        {"observation_id": "OBS-401", "code": "33914-3", "name": "eGFR (Filtración Glomerular)", "value": 34.0, "unit": "mL/min/1.73m2", "observed_at": "2026-08-19T10:00:00Z", "flag": "ABNORMAL_LOW"},
+        {"observation_id": "OBS-402", "code": "2160-0", "name": "Creatinina Sérica", "value": 1.68, "unit": "mg/dL", "observed_at": "2026-08-19T10:00:00Z", "flag": "ABNORMAL_HIGH"},
+        {"observation_id": "OBS-403", "code": "2823-3", "name": "Potasio Sérico", "value": 5.25, "unit": "mEq/L", "observed_at": "2026-08-19T10:00:00Z", "flag": "ABNORMAL_HIGH"},
+        {"observation_id": "OBS-404", "code": "2951-2", "name": "Sodio Sérico", "value": 136.0, "unit": "mEq/L", "observed_at": "2026-08-19T10:00:00Z", "flag": "NORMAL"}
+      ],
+      "pacs_reports": [
+        {
+          "report_id": "RAD-401",
+          "modality": "ECHO",
+          "study_name": "Ecocardiograma Transtorácico Doppler",
+          "date": "2026-06-15",
+          "findings": "Fracción de eyección del VI estimada en 35%. Acinesia anteroapical. Aurícula izquierda moderadamente dilatada.",
+          "impression": "Miocardiopatía dilatada con disfunción sistólica moderada-severa."
+        }
+      ],
+      "proposed_consultation": {
+        "goal": "Tratamiento antibiótico para sospecha de infección urinaria sintomática.",
+        "proposed_treatment": "Trimetoprima-Sulfametoxazol (Bactrim Forte) 800/160mg cada 12 horas",
+        "procedure_code": "CPT-99214"
+      },
+      "insurance_info": {
+        "policy_id": "POL-330198",
+        "provider": "Seguro SeniorCare Medicare Plus",
+        "coverage_pct": 95,
+        "deductible_est": 10.0,
+        "prior_auth_required": false
+      }
+    }
+  ],
+  "drug_interactions_db": [
+    {
+      "interaction_id": "INT-001",
+      "med_a_id": "MED-001",
+      "med_b_id": "MED-002",
+      "drug_a": "Metformina",
+      "drug_b": "Enalapril",
+      "severity": "MODERATE",
+      "description": "Potenciación del efecto hipoglucemiante y riesgo leve de acidosis láctica si existe falla renal aguda.",
+      "mechanism": "Inhibición de la ECA mejora la sensibilidad periférica a la insulina."
+    },
+    {
+      "interaction_id": "INT-002",
+      "med_a_id": "MED-004",
+      "med_b_id": "MED-009",
+      "drug_a": "Enoxaparina",
+      "drug_b": "Ketorolaco",
+      "severity": "HIGH",
+      "description": "RIESGO SEVERO DE HEMORRAGIA MAYOR GASTROINTESTINAL Y RETROPERITONEAL. Uso concomitante contraindicado.",
+      "mechanism": "Inhibición de la COX-1 plaquetaria sumada a la anticoagulación por inhibición del factor Xa."
+    },
+    {
+      "interaction_id": "INT-003",
+      "med_a_id": "MED-006",
+      "med_b_id": "MED-010",
+      "drug_a": "Espironolactona",
+      "drug_b": "Trimetoprima-Sulfametoxazol (Bactrim)",
+      "severity": "HIGH",
+      "description": "RIESGO CRÍTICO DE HIPERPOTASEMIA GRAVE Y ARRITMIAS CARDÍACAS FATALES. Evitar combinación en insuficiencia renal.",
+      "mechanism": "La trimetoprima actúa como diurético ahorrador de potasio tipo amilorida al bloquear los canales de sodio epiteliales renales (ENaC)."
+    },
+    {
+      "interaction_id": "INT-004",
+      "med_a_id": "MED-007",
+      "med_b_id": "MED-010",
+      "drug_a": "Ramipril",
+      "drug_b": "Trimetoprima-Sulfametoxazol (Bactrim)",
+      "severity": "HIGH",
+      "description": "Bloqueo simultáneo del eje RAA y de la excreción distal de potasio, induciendo hiperpotasemia severa y deterioro agudo de la función renal.",
+      "mechanism": "Sinergia en la reducción del gradiente transtubular de potasio."
+    }
+  ]
+}

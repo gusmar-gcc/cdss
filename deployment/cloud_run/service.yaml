@@ -1,0 +1,37 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: cdss-agent-platform
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/launch-stage: GA
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "20"
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/vpc-access-connector: projects/cdss-clinical-ai-prod/locations/us-central1/connectors/clinical-vpc-conn
+    spec:
+      serviceAccountName: cdss-app-sa@cdss-clinical-ai-prod.iam.gserviceaccount.com
+      timeoutSeconds: 300
+      containers:
+        - image: us-central1-docker.pkg.dev/cdss-clinical-ai-prod/cdss-repo/cdss-app:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "2000m"
+              memory: "2Gi"
+          env:
+            - name: GCP_PROJECT_ID
+              value: "cdss-clinical-ai-prod"
+            - name: GCP_REGION
+              value: "us-central1"
+            - name: SPANNER_INSTANCE_ID
+              value: "clinical-spanner-instance"
+            - name: SPANNER_DATABASE_ID
+              value: "clinical-records-db"
+            - name: MODEL
+              value: "gemini-2.5-flash"

@@ -1,0 +1,122 @@
+openapi: 3.0.3
+info:
+  title: CDSS Clinical MCP Extensions for Vertex AI Agent Builder
+  description: OpenAPI 3.0 tool definitions for EHR, LIS, PACS, Pharmacy, and Finance MCP Servers within Google Enterprise Agent Platform.
+  version: 1.0.0
+servers:
+  - url: https://cdss-mcp-gateway-uc.a.run.app
+paths:
+  /ehr/summary:
+    get:
+      summary: Get patient clinical summary from EHR
+      operationId: getPatientSummary
+      parameters:
+        - name: patient_id
+          in: query
+          required: true
+          schema:
+            type: string
+            example: PAT-101
+      responses:
+        '200':
+          description: Patient demographics, allergies, and active conditions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  patient_id:
+                    type: string
+                  allergies:
+                    type: array
+                    items:
+                      type: string
+                  conditions:
+                    type: array
+                    items:
+                      type: string
+
+  /lis/labs:
+    get:
+      summary: Get recent laboratory measurements from LIS
+      operationId: getLabResults
+      parameters:
+        - name: patient_id
+          in: query
+          required: true
+          schema:
+            type: string
+            example: PAT-101
+      responses:
+        '200':
+          description: Renal function (eGFR, Creatinine), coagulation (INR), and chemistry labs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gfr:
+                    type: number
+                  creatinine:
+                    type: number
+                  inr:
+                    type: number
+
+  /pharmacy/interactions:
+    post:
+      summary: Check pharmacological drug interactions and renal warnings
+      operationId: checkDrugInteractions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                current_meds:
+                  type: array
+                  items:
+                    type: string
+                new_med:
+                  type: string
+      responses:
+        '200':
+          description: Interaction severity, mechanism, and safe alternatives
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  highest_severity:
+                    type: string
+                  safety_clearance:
+                    type: boolean
+
+  /finance/coverage:
+    get:
+      summary: Verify insurance policy coverage and prior authorization
+      operationId: verifyInsuranceCoverage
+      parameters:
+        - name: patient_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: procedure_code
+          in: query
+          required: false
+          schema:
+            type: string
+            example: CPT-99214
+      responses:
+        '200':
+          description: Coverage percentage, copay, and prior authorization status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  coverage_pct:
+                    type: number
+                  prior_auth_required:
+                    type: boolean

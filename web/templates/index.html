@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Intelligence & Decision Support System (ADK-CDSS)</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo">🏥</div>
+      <div class="brand-title">
+        <h1>ADK Clinical Intelligence & Decision Support System</h1>
+        <p>Google Agent Development Kit • Cloud Spanner Graph • Model Context Protocol (MCP)</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-blue">Google ADK Multi-Agent</span>
+      <span class="badge badge-purple">Spanner Graph GQL</span>
+      <span class="badge badge-green">5 MCP Servers</span>
+      <span class="badge badge-amber">SOAP Structure</span>
+      <span class="badge badge-blue">HIPAA Audit Trail</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    
+    <!-- Left Sidebar: Patient Selector & Clinical Form -->
+    <aside class="sidebar">
+      
+      <!-- Patient Selector Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Pacientes de Prueba (Dummies)</span>
+          <span class="badge badge-blue">4 Casos Clínicos</span>
+        </div>
+        <div class="patient-list" id="patient-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Clinical Consultation Input Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Consulta Médica / Plan Propuesto</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-goal">Objetivo Clínico de Consulta:</label>
+          <textarea id="input-goal" class="form-control" placeholder="Ej. Evaluar inicio de anticoagulación oral..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-treatment">Tratamiento o Fármaco a Evaluar:</label>
+          <input type="text" id="input-treatment" class="form-control" placeholder="Ej. Apixaban 5mg c/12h">
+        </div>
+        <button id="btn-run-cdss" class="btn btn-primary">
+          🚀 Iniciar Apoyo a Decisiones Clínicas (CDSS)
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Right Content Area -->
+    <main class="content-area">
+
+      <!-- Patient Header Banner -->
+      <div class="patient-banner">
+        <div>
+          <h2 id="banner-patient-name" style="font-size: 18px; font-weight: 700; color: var(--text-main);">Cargando paciente...</h2>
+          <div id="banner-patient-meta" style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">--</div>
+          <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Alergias:</span>
+            <span id="banner-allergies" class="badge badge-green">Ninguna conocida</span>
+          </div>
+        </div>
+        
+        <div class="banner-metrics">
+          <div class="metric-item">
+            <span class="metric-label">eGFR (Renal)</span>
+            <span id="metric-egfr" class="metric-val">--</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Creatinina</span>
+            <span id="metric-creat" class="metric-val">--</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">INR</span>
+            <span id="metric-inr" class="metric-val">--</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">HbA1c</span>
+            <span id="metric-hba1c" class="metric-val">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Agent Live Execution Timeline -->
+      <div class="card" style="padding: 12px 18px; margin-bottom: 16px;">
+        <div style="font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">
+          Flujo de Orquestación Multi-Agente (ADK Workflow)
+        </div>
+        <div class="execution-timeline" id="execution-timeline">
+          <div class="timeline-step" id="step-1">🎯 1. Clinical Steering (Root)</div>
+          <div class="timeline-step" id="step-2">⚡ 2. Parallel MCP Ingestion</div>
+          <div class="timeline-step" id="step-3">🔄 3. Spanner Graph Loop</div>
+          <div class="timeline-step" id="step-4">🛡️ 4. Therapeutic Safety</div>
+          <div class="timeline-step" id="step-5">💰 5. Financial Coverage</div>
+          <div class="timeline-step" id="step-6">📝 6. SOAP Synthesizer</div>
+        </div>
+      </div>
+
+      <!-- Main Interactive Tabs -->
+      <div class="card">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-synthesis">📋 Síntesis Clínica (SOAP) & HITL</button>
+          <button class="tab-btn" data-tab="tab-sequence">🔄 Diagrama de Secuencia (Agentes & MCPs)</button>
+          <button class="tab-btn" data-tab="tab-graph">🕸️ Cloud Spanner Graph</button>
+          <button class="tab-btn" data-tab="tab-safety">🛡️ Farmacovigilancia & Alertas</button>
+          <button class="tab-btn" data-tab="tab-finance">💳 Cobertura & Finanzas</button>
+          <button class="tab-btn" data-tab="tab-audit">🔒 Auditoría HIPAA (Hashes)</button>
+        </div>
+
+        <!-- Tab 1: Synthesis SOAP & Human-in-the-Loop -->
+        <div id="tab-synthesis" class="tab-content active">
+          <div class="report-container" id="report-text-container">
+            <div style="text-align: center; color: var(--text-muted); padding: 40px 0;">
+              <p style="font-size: 36px; margin-bottom: 12px;">🩺</p>
+              <p style="font-weight: 600; font-size: 15px; color: var(--text-main);">Seleccione un paciente de prueba y haga clic en "Iniciar Apoyo a Decisiones Clínicas".</p>
+              <p style="font-size: 13px; margin-top: 6px; max-width: 480px; margin-left: auto; margin-right: auto;">
+                El sistema multi-agente recuperará el historial de EHR/LIS/PACS, consultará Spanner Graph y generará la síntesis médica en formato <strong>SOAP</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Human-in-the-Loop (HITL) Medical Signature Block -->
+          <div class="hitl-block" id="hitl-container" style="display: none;">
+            <div class="hitl-title">
+              <span>✍️ Bloque de Confirmación y Firma Médica (Human-in-the-Loop)</span>
+              <span id="hitl-status-badge" class="badge badge-amber" style="margin-left: auto;">Pendiente</span>
+            </div>
+            <p style="font-size: 12px; color: #5f6368;">
+              El sistema CDSS actúa exclusivamente como apoyo consultivo. El médico tratante debe validar y firmar la conducta a seguir.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+              <div>
+                <label class="form-label">Nombre del Médico Tratante:</label>
+                <input type="text" id="doctor-name" class="form-control" value="Dr. Alejandro Valenzuela">
+              </div>
+              <div>
+                <label class="form-label">Matrícula Profesional / Especialidad:</label>
+                <input type="text" id="doctor-license" class="form-control" value="MP-48201 / Cardiología">
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <label class="form-label">Observaciones o Modificaciones Clínicas:</label>
+              <input type="text" id="doctor-notes" class="form-control" placeholder="Ajuste posológico o indicaciones de seguimiento...">
+            </div>
+
+            <div class="hitl-actions">
+              <button id="btn-sign-approve" class="btn btn-success">✅ Aprobar Plan Propuesto</button>
+              <button id="btn-sign-modify" class="btn btn-warning">✏️ Aprobar con Modificaciones</button>
+              <button id="btn-sign-reject" class="btn btn-danger">❌ Rechazar Recomendación</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Sequence Diagram -->
+        <div id="tab-sequence" class="tab-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <div>
+              <h3 style="font-size: 14px; font-weight: 700; color: var(--text-main);">Diagrama de Secuencia: Pipeline Multi-Agente & Protocolo MCP</h3>
+              <p style="font-size: 12px; color: var(--text-muted);">Trazabilidad del flujo secuencial y concurrente entre agentes ADK, servidores MCP y Cloud Spanner Graph.</p>
+            </div>
+            <span class="badge badge-blue">Google ADK Architecture</span>
+          </div>
+          <div class="sequence-container" id="sequence-diagram-container">
+            <!-- Rendered by sequence_diagram.js -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Spanner Graph Visualizer -->
+        <div id="tab-graph" class="tab-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="font-size: 13px; color: var(--text-muted);">
+              Visualización interactiva del grafo de conocimiento clínico en <strong>Cloud Spanner Graph</strong>.
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <span class="badge badge-blue">● Paciente</span>
+              <span class="badge badge-red">● Diagnóstico</span>
+              <span class="badge badge-green">● Medicamento</span>
+              <span class="badge badge-amber">● Laboratorio</span>
+              <span class="badge badge-purple">-- Interacción</span>
+            </div>
+          </div>
+          <canvas id="graph-canvas"></canvas>
+          <div style="margin-top: 12px; background: #202124; color: #8ab4f8; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px;">
+            <span style="color: #9aa0a6;">// Consulta GQL ejecutada en Spanner Graph:</span><br>
+            GRAPH ClinicalGraph MATCH (p:Patients)-[r1:DIAGNOSED_WITH]->(c:Conditions), (p)-[r2:PRESCRIBED]->(m:Medications) RETURN p, c, m
+          </div>
+        </div>
+
+        <!-- Tab 4: Safety & Pharmacovigilance -->
+        <div id="tab-safety" class="tab-content">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Alertas de Seguridad y Farmacovigilancia</h3>
+          <div id="safety-alerts-container">
+            <p style="color: var(--text-muted); font-size: 13px;">Ejecute una consulta para ver las alertas de farmacovigilancia y ajustes renales.</p>
+          </div>
+        </div>
+
+        <!-- Tab 5: Financial & Insurance Coverage -->
+        <div id="tab-finance" class="tab-content">
+          <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">Validación de Cobertura Financiera (MCP Finance)</h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px;">
+            <div style="background: #f8f9fa; padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+              <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Porcentaje de Cobertura</span>
+              <div id="fin-coverage-pct" style="font-size: 24px; font-weight: 700; color: var(--primary);">--%</div>
+            </div>
+            <div style="background: #f8f9fa; padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+              <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Aseguradora / Póliza</span>
+              <div id="fin-provider" style="font-size: 14px; font-weight: 600; color: var(--text-main); margin-top: 4px;">--</div>
+            </div>
+            <div style="background: #f8f9fa; padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+              <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Deducible / Copago Est.</span>
+              <div id="fin-deductible" style="font-size: 24px; font-weight: 700; color: var(--text-main);">$0.00</div>
+            </div>
+          </div>
+          <div style="margin-bottom: 12px;">
+            <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Estado de Autorización Previa:</span>
+            <span id="fin-prior-auth" class="badge badge-green" style="margin-left: 6px;">--</span>
+          </div>
+          <div id="fin-notes" style="font-size: 13px; color: var(--text-muted); background: #f8fafd; padding: 10px; border-radius: 6px; border: 1px solid #c2e7ff;">
+            Seleccione "Iniciar Apoyo a Decisiones Clínicas" para calcular la cobertura.
+          </div>
+        </div>
+
+        <!-- Tab 6: HIPAA Audit Trail -->
+        <div id="tab-audit" class="tab-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 style="font-size: 14px; font-weight: 600;">Trazabilidad Criptográfica de Auditoría (HIPAA/GDPR)</h3>
+            <span class="badge badge-amber">CMEK & Cloud Logging Enabled</span>
+          </div>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Hora (UTC)</th>
+                <th>Agente ADK</th>
+                <th>Acción / Herramienta</th>
+                <th>Estado</th>
+                <th>SHA-256 Hash</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">Sin registros de auditoría en la sesión actual.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="/static/js/graph_viz.js"></script>
+  <script src="/static/js/sequence_diagram.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

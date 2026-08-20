@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  cdss-app:
+    build: .
+    container_name: cdss-agent-platform
+    ports:
+      - "8080:8080"
+    environment:
+      - GCP_PROJECT_ID=cdss-clinical-ai-prod
+      - GCP_REGION=us-central1
+      - SPANNER_INSTANCE_ID=clinical-spanner-instance
+      - SPANNER_DATABASE_ID=clinical-records-db
+      - USE_SPANNER_EMULATOR=true
+      - MODEL=gemini-2.5-flash
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
